@@ -117,18 +117,16 @@ Product	Price	Description
 🍫 Mars	€1.40	Chocolate malt bar
 🍫 Kinder	€1.60	Chocolate with toy
 Transaction Flow
-
-
-
-
-
-
-
-
-
-
-
-
+graph LR
+    A[Insert Coins] --> B{Select Product}
+    B --> C[Sufficient Funds?]
+    C -->|Yes| D[Process Purchase]
+    C -->|No| E[Error Message]
+    D --> F[Calculate Change]
+    F --> G[Dispense Product]
+    G --> H[Update Inventory]
+    D --> I[Insufficient Change]
+    I --> J[Refund Coins]
 🛠️ Technical Documentation
 Architecture Overview
 Class Responsibilities
@@ -352,7 +350,7 @@ A: Currently in-memory only - add database for persistence.
 
 📞 Support
 Developer: Tomasz Touma
-Contact: tomastouma13@gmail.com
+Contact: Tomastouma13@gmail.com
 Documentation Version: 1.0
 Last Updated: December 2024
 
